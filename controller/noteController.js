@@ -29,8 +29,8 @@ const getOneNote = async (req,res) => {
 const updatenote = async (req, res) => {
 	try{
 		const {id} = req.params;
-		const{title,content} = req.body;
-		const notes = await NoteModel.findByIdAndUpdate(id, {title,content},{pinned:true},{new:true});
+		const{title,content,pinned} = req.body;
+		const notes = await NoteModel.findByIdAndUpdate(id, {title,content,pinned},{new:true});
 		return res.status(200).json({message : "Note Updated", data : notes});
 	}catch(error) {
 		return res.status(500).json({message : "Error Updating Note", error : error.message})
@@ -48,7 +48,12 @@ const deleteNote = async (req, res) => {
 const searchNotes = async (req,res) => {
 	try{
 		const {category} = req.params;
-		const notes = await NoteModel.find({category : category});
+		const notes = await NoteModel.find({
+			category : {$regex : category, $options : "i"}
+		});
+		if(notes.length === 0){
+			return res.status(404).json({message : "No Notes Found in this category"})
+		}
 		return res.status(200).json({message : "Notes Found", data : notes});
 	}catch(error){
 		return res.status(500).json({message : "Error Finding Note", error : error.message})
