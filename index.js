@@ -1,12 +1,13 @@
+require("dotenv").config();
 const express = require ("express");
 const cors = require ("cors");
 const port = 5000;
 
 const mongoose = require ("mongoose");
 const router = require("./routes/noteRoute");
-const live_url = "mongodb+srv://giftgeek:Character12345@cluster0.5d45nwo.mongodb.net/?appName=Cluster0";
-const local_url = "mongodb://localhost:27017/NotesApp";
-mongoose.connect(local_url)
+const live_url = process.env.LIVE_URL;
+const local_url = process.env.LOCAL_URL;
+mongoose.connect(live_url)
 .then(()=> console.log("MongoDB Connected"))
 .catch((err)=> console.log("Connection Error", err));
 

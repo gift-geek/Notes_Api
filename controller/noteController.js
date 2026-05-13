@@ -28,8 +28,9 @@ const getOneNote = async (req,res) => {
 };
 const updatenote = async (req, res) => {
 	try{
+		const {id} = req.params;
 		const{title,content} = req.body;
-		const notes = await NoteModel.findByIdAndUpdate(req.params.id,{pinned:true},{new:true});
+		const notes = await NoteModel.findByIdAndUpdate(id, {title,content},{pinned:true},{new:true});
 		return res.status(200).json({message : "Note Updated", data : notes});
 	}catch(error) {
 		return res.status(500).json({message : "Error Updating Note", error : error.message})
