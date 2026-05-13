@@ -1,7 +1,7 @@
 require("dotenv").config();
 const express = require ("express");
 const cors = require ("cors");
-const port = 5000;
+const port = process.env.PORT || 5000;
 
 const mongoose = require ("mongoose");
 const router = require("./routes/noteRoute");
